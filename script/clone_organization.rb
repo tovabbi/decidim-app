@@ -183,16 +183,22 @@ copy_candidates.each do |table|
     end
     info[:text] << name if TEXT_TYPES.include?(col.type) && name !~ NO_REWRITE
   end
-  # unique token-like columns must get fresh values
+  # Columns with their own unique index (tokens, uuids, identifiers) must get fresh values.
   conn.indexes(table).each do |index|
     next unless index.unique && index.columns.is_a?(Array) && index.columns.size == 1 && index.where.nil?
 
     col = index.columns.first
-    info[:tokens] << col if col =~ /token/ && col != "id"
+    column = columns.find { |c| c.name == col }
+    next if table == ORG_TABLE || col == "id" || column.nil? || info[:ref].key?(col) || info[:poly].key?(col)
+    next unless %i(string text uuid).include?(column.type)
+
+    info[:tokens] << col
   end
   meta[table] = info
 end
 say "Tables considered: #{meta.size}. Tables without integer id (not copied): #{no_pk.join(', ').presence || 'none'}"
+regenerated = meta.flat_map { |t, i| i[:tokens].map { |c| "#{t}.#{c}" } }
+say "Unique columns that get new values in the copy: #{regenerated.join(', ').presence || 'none'}"
 unless unresolved.empty?
   say "!! Columns ending in _id that could not be matched to a table (copied unchanged):"
   unresolved.each { |u| say "   #{u}" }
@@ -365,7 +371,11 @@ transform = lambda do |table, attrs|
   end
   info[:tokens].each do |col|
     column = info[:columns].find { |c| c.name == col }
-    attrs[col] = column.null ? nil : SecureRandom.hex(20)
+    attrs[col] =
+      if column.type == :uuid then SecureRandom.uuid
+      elsif column.null then nil
+      else SecureRandom.hex(10)
+      end
   end
   info[:nulls].each { |col| attrs[col] = nil }
 
