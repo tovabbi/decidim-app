@@ -380,12 +380,21 @@ transform = lambda do |table, attrs|
   info[:nulls].each { |col| attrs[col] = nil }
 
   case table
+  when "decidim_short_links"
+    params = attrs["params"]
+    if params.is_a?(Hash) && params["meeting_id"].is_a?(Integer)
+      params = params.merge("meeting_id" => map_id.call("decidim_meetings_meetings", params["meeting_id"]) || params["meeting_id"])
+      attrs["params"] = params
+    end
   when "decidim_content_blocks"
     if attrs["scoped_resource_id"]
       target =
         case attrs["scope_name"].to_s
         when /newsletter/ then "decidim_newsletters"
         when /process_group/ then "decidim_participatory_process_groups"
+        when /assembly/ then "decidim_assemblies"
+        when /process/ then "decidim_participatory_processes"
+        when /static_page/ then "decidim_static_pages"
         end
       mapped = target && map_id.call(target, attrs["scoped_resource_id"])
       if mapped
