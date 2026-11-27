@@ -1,0 +1,187 @@
+# Names used by script/clone_organization.rb to replace real users in the copy.
+# Edit freely: one entry per line. Hungarian order is used: "Vezetéknév Keresztnév".
+# The script picks combinations in a fixed (seeded) order, so a dry run and the
+# real run give the same names.
+
+surnames:
+  - Nagy
+  - Kovács
+  - Tóth
+  - Szabó
+  - Horváth
+  - Varga
+  - Kiss
+  - Molnár
+  - Németh
+  - Farkas
+  - Balogh
+  - Papp
+  - Takács
+  - Juhász
+  - Lakatos
+  - Mészáros
+  - Oláh
+  - Simon
+  - Rácz
+  - Fekete
+  - Szilágyi
+  - Török
+  - Fehér
+  - Balázs
+  - Gál
+  - Szűcs
+  - Kocsis
+  - Pintér
+  - Fodor
+  - Orosz
+  - Szalai
+  - Sipos
+  - Magyar
+  - Lukács
+  - Gulyás
+  - Biró
+  - Király
+  - Katona
+  - László
+  - Jakab
+  - Bogdán
+  - Sándor
+  - Boros
+  - Fazekas
+  - Kelemen
+  - Antal
+  - Szántó
+  - Vincze
+  - Hegedűs
+  - Budai
+  - Somogyi
+  - Bálint
+  - Illés
+  - Kozma
+  - Bodnár
+  - Máté
+  - Virág
+  - Nemes
+  - Vass
+  - Dudás
+  - Deák
+  - Barta
+  - Gáspár
+  - Bakos
+  - Szekeres
+  - Bognár
+  - Mezei
+  - Hajdú
+  - Szőke
+  - Halász
+  - Pataki
+  - Rédei
+  - Szentes
+
+female_names:
+  - Anna
+  - Éva
+  - Katalin
+  - Mária
+  - Erzsébet
+  - Judit
+  - Zsuzsanna
+  - Ildikó
+  - Ágnes
+  - Andrea
+  - Eszter
+  - Nóra
+  - Réka
+  - Zsófia
+  - Dóra
+  - Orsolya
+  - Edina
+  - Krisztina
+  - Tímea
+  - Henrietta
+  - Boglárka
+  - Fruzsina
+  - Gabriella
+  - Klára
+  - Margit
+  - Szilvia
+  - Veronika
+  - Viktória
+  - Lilla
+  - Petra
+  - Hanna
+  - Emese
+  - Mónika
+  - Beáta
+  - Csilla
+  - Erika
+  - Ilona
+  - Piroska
+  - Rózsa
+  - Vera
+
+male_names:
+  - István
+  - János
+  - László
+  - Zoltán
+  - Gábor
+  - Péter
+  - Tamás
+  - Attila
+  - Ferenc
+  - József
+  - Gergely
+  - Balázs
+  - Dániel
+  - Máté
+  - Ádám
+  - Bence
+  - Márton
+  - Levente
+  - Csaba
+  - András
+  - Miklós
+  - Sándor
+  - Lajos
+  - Károly
+  - Imre
+  - Róbert
+  - Dávid
+  - Krisztián
+  - Richárd
+  - Norbert
+  - Szabolcs
+  - Barnabás
+  - Domonkos
+  - Kristóf
+  - Zsolt
+  - Tibor
+  - Árpád
+  - Béla
+  - Gyula
+  - Endre
+
+# User groups (egyesületek, körök). If there are more groups than names here,
+# a number is appended.
+groups:
+  - Dunamintai Kertbarátok Köre
+  - Dunaparti Futók Egyesülete
+  - Dunamintai Önkéntes Tűzoltó Egyesület
+  - Hegyi Borbarátok Társasága
+  - Dunamintai Hagyományőrző Egyesület
+  - Zöld Jövő Közösség
+  - Dunamintai Nyugdíjas Klub
+  - Ifjúsági Kör Dunaminta
+  - Dunamintai Sportegyesület
+  - Szomszédok Egyesülete
+  - Dunamintai Horgász Egyesület
+  - Kulturális Műhely
+  - Dunamintai Családsegítő Közösség
+  - Kerékpáros Barátok Köre
+  - Dunamintai Madárbarát Egyesület
+  - Helyi Termelők Közössége
+  - Dunamintai Szülői Munkaközösség
+  - Természetjárók Egylete
+  - Dunamintai Polgárőr Egyesület
+  - Dunamintai Énekkar
