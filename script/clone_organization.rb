@@ -58,6 +58,16 @@ SKIP_TABLES = (%w(
 
 # Columns holding integers called *_id that are NOT references to a copied row.
 NOT_REFERENCES = %w(external_id uid).to_set.freeze
+# "table.column" => table it points to, where the name does not reveal it.
+REF_OVERRIDES = {
+  "decidim_users.block_id" => "decidim_user_blocks",
+  "decidim_metrics.decidim_taxonomy_id" => "decidim_taxonomies",
+  "decidim_assembly_members.decidim_assembly_id" => "decidim_assemblies"
+}.freeze
+# Handled by hand in the transform step (target depends on another column).
+HANDLED = %w(decidim_content_blocks.scoped_resource_id).to_set.freeze
+# Legacy columns whose target table no longer exists: copied as NULL.
+NULL_COLUMNS = %w(decidim_metrics.decidim_category_id).to_set.freeze
 TEXT_TYPES = %i(string text json jsonb).freeze
 NO_REWRITE = /(\A(type|key|encrypted_password|checksum|content_type|filename|locale|omniauth_settings|smtp_settings)\z)|(_type\z)|(token)/.freeze
 
@@ -144,24 +154,30 @@ copy_candidates.each do |table|
     no_pk << table
     next
   end
-  info = { columns: columns, ref: {}, poly: {}, text: [], tokens: [] }
+  info = { columns: columns, ref: {}, poly: {}, text: [], tokens: [], nulls: [] }
   columns.each do |col|
     name = col.name
-    if %i(integer bigint).include?(col.type) && name.end_with?("_id") && name != "id" && !NOT_REFERENCES.include?(name)
+    key = "#{table}.#{name}"
+    if %i(integer bigint).include?(col.type) && name.end_with?("_id") && name != "id" && !NOT_REFERENCES.include?(name) && !HANDLED.include?(key)
       type_col = name.sub(/_id\z/, "_type")
       if names.include?(type_col)
         info[:poly][name] = type_col
+      elsif REF_OVERRIDES[key]
+        info[:ref][name] = REF_OVERRIDES[key]
       elsif refs[table][name]
         info[:ref][name] = refs[table][name]
       elsif name == "parent_id"
         info[:ref][name] = table
       else
         stem = name.sub(/_id\z/, "").sub(/\Adecidim_/, "")
-        found = all_tables.select { |t| t == "decidim_#{stem}s" || t == "decidim_#{stem}" || t.end_with?("_#{stem}s") }
+        plural = stem.pluralize
+        found = all_tables.select { |t| [stem, plural].any? { |s| t == "decidim_#{s}" || t.end_with?("_#{s}") } }
         if found.size == 1
           info[:ref][name] = found.first
+        elsif NULL_COLUMNS.include?(key)
+          info[:nulls] << name
         else
-          unresolved << "#{table}.#{name}"
+          unresolved << key
         end
       end
     end
@@ -191,11 +207,10 @@ scan = {} # table => [[id, {col=>value}], ...]
 meta.each do |table, info|
   cols = info[:ref].keys + info[:poly].keys + info[:poly].values
   select_cols = (["id"] + cols).uniq.map { |c| conn.quote_column_name(c) }.join(", ")
-  scan[table] = conn.select_all("SELECT #{select_cols} FROM #{conn.quote_table_name(table)}").cast_values.map do |row|
-    names = ["id"] + cols
-    names = names.uniq
-    [row[0], names.zip(row).to_h]
-  end
+  names = (["id"] + cols).uniq
+  values = conn.select_all("SELECT #{select_cols} FROM #{conn.quote_table_name(table)}").cast_values
+  values = values.map { |v| [v] } if names.size == 1 # cast_values returns a flat list for one column
+  scan[table] = values.map { |row| [row[0], names.zip(row).to_h] }
 end
 
 point_in_scope = lambda do |table, id|
@@ -352,8 +367,23 @@ transform = lambda do |table, attrs|
     column = info[:columns].find { |c| c.name == col }
     attrs[col] = column.null ? nil : SecureRandom.hex(20)
   end
+  info[:nulls].each { |col| attrs[col] = nil }
 
   case table
+  when "decidim_content_blocks"
+    if attrs["scoped_resource_id"]
+      target =
+        case attrs["scope_name"].to_s
+        when /newsletter/ then "decidim_newsletters"
+        when /process_group/ then "decidim_participatory_process_groups"
+        end
+      mapped = target && map_id.call(target, attrs["scoped_resource_id"])
+      if mapped
+        attrs["scoped_resource_id"] = mapped
+      else
+        stats["decidim_content_blocks.scoped_resource_id (scope #{attrs['scope_name']}): not mapped, value kept"] += 1
+      end
+    end
   when "decidim_components"
     if attrs["step_settings"].is_a?(Hash)
       attrs["step_settings"] = attrs["step_settings"].transform_keys do |key|
