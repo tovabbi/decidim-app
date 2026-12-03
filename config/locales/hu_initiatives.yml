@@ -1,0 +1,384 @@
+# Hungarian (informal "te") texts for decidim-initiatives 0.32.1:
+# keys missing from the gem's hu.yml, plus fixes for formal or wrong ones.
+hu:
+  activemodel:
+    attributes:
+      initiatives_type:
+        document_number_authorization_handler: Aláírási folyamat
+        promoting_committee_enabled: Támogatói bizottság engedélyezése
+        undo_online_signatures_enabled: Online aláírások visszavonásának engedélyezése
+        only_global_scope_enabled: Csak globális hatókörű kezdeményezések engedélyezése
+        child_scope_threshold_enabled: Alhatókörös aláírások engedélyezése
+  activerecord:
+    models:
+      decidim/initiative:
+        one: Kezdeményezés
+        other: Kezdeményezések
+  decidim:
+    admin:
+      actions:
+        cannot_answer: Erre a kezdeményezésre nem lehet válaszolni
+        new_initiative_type: Új kezdeményezéstípus
+        new_initiative_type_scope: Új hatókör a kezdeményezéstípushoz
+      filters:
+        initiatives:
+          state_eq:
+            values:
+              created: Piszkozat
+              open: Nyitott
+              accepted: Elegendő aláírás
+              rejected: Nincs elegendő aláírás
+        search_placeholder:
+          title_or_description_or_author_name_or_author_nickname_cont: "%{collection} keresése cím, leírás vagy szerző neve alapján"
+      initiatives_settings:
+        update:
+          error: Hiba történt a kezdeményezések beállításainak frissítésekor.
+          success: A kezdeményezések beállításait frissítettük.
+      menu:
+        initiative_type_scopes: Kezdeményezéstípusok hatókörei
+        initiatives_menu:
+          see_initiative: Kezdeményezés megtekintése
+        initiatives_types: Kezdeményezéstípusok
+      models:
+        initiatives:
+          fields:
+            title: Kezdeményezés
+        initiatives_committee_member:
+          fields:
+            actions: Műveletek
+        initiatives_type_scope:
+          fields:
+            actions: Műveletek
+        initiatives_types:
+          fields:
+            title: Kezdeményezéstípus
+          name: Kezdeményezéstípus
+        initiatives_votes:
+          fields:
+            date_and_time: Dátum és idő
+            initiative_scope: Hatókör
+            nickname: Becenév
+            signature_count: Aláírások száma
+      taxonomy_filters:
+        space_filter_for:
+          initiatives: Összes kezdeményezés
+    download_your_data:
+      show:
+        initiatives: Kezdeményezések exportja
+    events:
+      initiatives:
+        admin:
+          initiative_sent_to_technical_validation:
+            email_intro: A(z) „%{resource_title}” kezdeményezést technikai ellenőrzésre küldték. Nézd meg <a href="%{admin_initiative_url}">az adminisztrációs felületen</a>.
+            email_outro: Azért kaptad ezt az értesítést, mert a platform adminisztrátora vagy.
+            notification_title: A(z) „%{resource_title}” kezdeményezést technikai ellenőrzésre küldték. Nézd meg <a href="%{admin_initiative_path}">az adminisztrációs felületen</a>.
+        initiative_sent_to_technical_validation:
+          email_intro: A(z) „%{resource_title}” kezdeményezést technikai ellenőrzésre küldték. Nézd meg <a href="%{admin_initiative_url}">az adminisztrációs felületen</a>.
+          email_outro: Azért kaptad ezt az értesítést, mert a platform adminisztrátora vagy.
+          notification_title: A(z) „%{resource_title}” kezdeményezést technikai ellenőrzésre küldték. Nézd meg <a href="%{admin_initiative_path}">az adminisztrációs felületen</a>.
+        support_threshold_reached:
+          email_outro: Azért kaptad ezt az értesítést, mert a platform adminisztrátora vagy.
+        milestone_completed:
+          affected_user:
+            email_subject: Új mérföldkövet értél el!
+          follower:
+            email_subject: Új mérföldkő teljesült!
+            email_outro: 'Azért kaptad ezt az értesítést, mert követed ezt: %{resource_title}. Az értesítéseket az előző linkre kattintva kapcsolhatod ki.'
+    gamification:
+      badges:
+        initiatives:
+          conditions:
+          - Lépj be a Kezdeményezések részvételi térbe
+          - Kövesd az új kezdeményezés létrehozásának lépéseit
+          description: Ezt a jelvényt akkor kapod meg, ha új kezdeményezéseket indítasz, és másokkal együtt viszed végig őket.
+          next_level_in: Tegyél közzé még %{score} kezdeményezést a következő szint eléréséhez!
+    help:
+      participatory_spaces:
+        initiatives:
+          contextual: "<p>A <strong>kezdeményezés</strong> olyan javaslat, amelyet bárki elindíthat a saját kezdeményezésére (más csatornáktól és részvételi terektől függetlenül), és (digitális) aláírások gyűjtésével kérheti, hogy a szervezet egy konkrét lépést tegyen meg (például módosítson egy szabályzatot, indítson el egy projektet, nevezzen át egy osztályt vagy egy utcát).</p> <p>A kezdeményezés támogatói meghatározhatják a céljait, támogatókat gyűjthetnek, vitát kezdeményezhetnek, terjeszthetik, és találkozókat szervezhetnek, ahol a résztvevőktől aláírásokat gyűjthetnek, vagy mások is bekapcsolódhatnak a vitába.</p> <p>Példák: egy kezdeményezés gyűjthet aláírásokat azért, hogy a szervezet minden tagja között konzultációt hívjanak össze, hogy létrehozzanak vagy összehívjanak egy testületet, vagy hogy elinduljon egy terület költségvetésének növelése. Az aláírásgyűjtés során egyre többen csatlakozhatnak az igényhez, és vihetik tovább a szervezeten belül.</p>"
+          page: "<p>A <strong>kezdeményezés</strong> olyan javaslat, amelyet bárki elindíthat a saját kezdeményezésére (más csatornáktól és részvételi terektől függetlenül), és (digitális) aláírások gyűjtésével kérheti, hogy a szervezet egy konkrét lépést tegyen meg (például módosítson egy szabályzatot, indítson el egy projektet, nevezzen át egy osztályt vagy egy utcát).</p> <p>A kezdeményezés támogatói meghatározhatják a céljait, támogatókat gyűjthetnek, vitát kezdeményezhetnek, terjeszthetik, és találkozókat szervezhetnek, ahol a résztvevőktől aláírásokat gyűjthetnek, vagy mások is bekapcsolódhatnak a vitába.</p> <p>Példák: egy kezdeményezés gyűjthet aláírásokat azért, hogy a szervezet minden tagja között konzultációt hívjanak össze, hogy létrehozzanak vagy összehívjanak egy testületet, vagy hogy elinduljon egy terület költségvetésének növelése. Az aláírásgyűjtés során egyre többen csatlakozhatnak az igényhez, és vihetik tovább a szervezeten belül.</p>"
+    initiatives:
+      admin:
+        committee_requests:
+          index:
+            invite_to_committee_help: Oszd meg ezt a linket, hogy más résztvevőket is meghívj a támogatói bizottságba.
+        index:
+          initiatives_types:
+            alert_html: "<p>Legalább egy kezdeményezéstípust létre kell hoznod, hogy a résztvevők kezdeményezéseket indíthassanak.</p><p> %{link}</p>"
+            button: Új kezdeményezéstípus
+        initiatives:
+          accept:
+            success: A kezdeményezést elfogadtuk.
+          discard:
+            success: A kezdeményezést elvetettük.
+          edit:
+            discard: Kezdeményezés elvetése
+            export_votes: Aláírások exportálása
+            title: A kezdeményezésről
+          form:
+            attachments_title: Mellékletek
+          index:
+            title: Kezdeményezések
+          publish:
+            success: A kezdeményezést közzétettük.
+          reject:
+            success: A kezdeményezést elutasítottuk.
+          unpublish:
+            success: A kezdeményezés közzétételét visszavontuk.
+          update:
+            error: Hiba történt a kezdeményezés frissítésekor.
+        initiatives_settings:
+          edit:
+            title: Kezdeményezések beállításai
+        initiatives_type_scopes:
+          create:
+            error: Hiba történt az új hatókör létrehozásakor.
+          update:
+            error: Hiba történt a hatókör frissítésekor.
+          edit:
+            title: Kezdeményezéstípus hatókörének szerkesztése
+        initiatives_types:
+          create:
+            error: Hiba történt a kezdeményezéstípus létrehozásakor.
+            success: Az új kezdeményezéstípust létrehoztuk. Ahhoz, hogy használni lehessen, legalább egy hatókört meg kell adnod hozzá.
+          edit:
+            title: Kezdeményezéstípus szerkesztése
+          form:
+            child_scope_threshold_enabled_help_html: 'Ez a beállítás nem támogatja a személyes (offline) aláírásokat. Bekapcsolja az alhatóköröket, és olyan engedélyezési módszerrel működik, amely hatókört rendel a felhasználóhoz. Ezt az engedélyezést lent, az engedélyezési beállításoknál válaszd ki. A működéshez a hatóköröket hierarchikusan kell beállítani: 1 szülő – N gyermek. Részletek a <a href="https://docs.decidim.org/en/admin/spaces/initiatives/" target="_blank">kezdeményezések admin dokumentációjában</a>.'
+            only_global_scope_enabled_help_html: Kapcsold be, ha engedélyezted az „Alhatókörös aláírások” beállítást, és a globális hatókört állítottad be szülő hatókörnek. Ilyenkor a kezdeményezés létrehozásakor kimarad a típus kiválasztása. Részletek <a href="https://docs.decidim.org/en/admin/spaces/initiatives/" target="_blank">itt</a>.
+            signature_workflow_settings: Aláírási folyamat beállításai
+          index:
+            title: Kezdeményezéstípusok
+          update:
+            error: Hiba történt a kezdeményezéstípus frissítésekor.
+      admin_states:
+        created: Piszkozat
+        open: Nyitott
+      application_helper:
+        filter_state_values:
+          open: Nyitott
+      create_initiative:
+        committee_member:
+          approve: Jóváhagyás
+          confirm_approve: Biztosan jóváhagyod ezt a tagot?
+          confirm_revoke: Biztosan visszavonod ennek a tagnak a tagságát?
+          revoke: Visszavonás
+        fill_data:
+          confirm_discard: Biztosan elveted ezt a kezdeményezést?
+          discard: Kezdeményezés elvetése
+          more_information: További információ
+          select_area: Válassz területet
+          select_scope: Válassz hatókört
+        finish:
+          callout_text_created: Gratulálunk! A kezdeményezésedet létrehoztuk.
+          callout_text_validating: A kezdeményezésedet technikai ellenőrzésre küldtük.
+          go_to_initiatives: Tovább a kezdeményezésekhez
+          publish_helper_text_html: 'Ne feledd: ahhoz, hogy a kezdeményezésed megjelenjen, egy adminisztrátornak technikailag ellenőriznie kell.'
+        promotal_committee:
+          individual_help_text: A kezdeményezésedet létrehoztuk, és piszkozatként mentettük. Most hozzá kell adnod embereket a támogatói bizottsághoz.
+          invite_link_title: Meghívó link
+          promoters_committee_help_2: 'Ne feledd: ahhoz, hogy a kezdeményezésed megjelenjen, ki kell töltened a szükséges adatokat, és technikai ellenőrzésre kell küldened, hogy egy adminisztrátor átnézze.'
+          promoters_committee_help_html: 'Mielőtt technikai ellenőrzésre küldöd a kezdeményezésedet, még %{committee_members_left} tagot kell hozzáadnod a támogatói bizottsághoz. Jelenleg: <strong>%{committee_members_count}/%{committee_size}</strong>.'
+          promoters_committee_title: Támogatói bizottság
+        return_to_initiatives_button:
+          return_initiatives_html: Most kihagyom, és <a href="%{initiatives_path}">visszatérek a kezdeményezésekhez</a>
+        select_initiative_type:
+          consult_existing_initiatives: Meglévő kezdeményezések megtekintése
+          continue: Tovább
+          select: Ezt a kezdeményezést szeretném elindítani
+          select_initiative_type_help_html: "<p>A kezdeményezésekkel a résztvevők elérhetik, hogy a szervezet a közérdek védelmében lépéseket tegyen. Milyen kezdeményezést szeretnél indítani?</p>"
+          show_less: Kevesebb
+          show_more: Több
+          subtitle: Milyen kezdeményezést szeretnél elindítani?
+          verification_required: A kezdeményezés indításához ellenőrizned kell a fiókodat
+        send_to_technical_validation_button:
+          button: Küldés technikai ellenőrzésre
+          confirm: A kezdeményezést elküldöd egy adminisztrátornak, aki átnézi és közzéteszi. Közzététel után már nem szerkesztheted. Biztos vagy benne?
+        share_committee_link:
+          invite_to_committee_help: Link azoknak, akiket meghívsz a támogatói bizottságba.
+          invite_to_committee_help_2: Ehhez a kezdeményezéstípushoz legalább %{committee_size} tagú támogatói bizottság kell. Oszd meg az alábbi linket azokkal, akik részt vesznek a kezdeményezésben. Amikor megkapják, kövessék a megadott lépéseket.
+          more_information: További információ
+      events:
+        approve_membership_request:
+          email_intro: "%{author_name} elfogadta a jelentkezésedet a(z) %{resource_title} kezdeményezés támogatói bizottságába."
+          email_subject: "%{author_name} elfogadta a jelentkezésedet a támogatói bizottságba"
+          notification_title: <a href="%{author_profile_url}">%{author_name}</a> elfogadta a jelentkezésedet a(z) <a href="%{resource_url}">%{resource_title}</a> kezdeményezés támogatói bizottságába.
+        create_initiative_event:
+          email_intro: "%{author_name}, akit követsz, új kezdeményezést indított. Nézd meg, és járulj hozzá:"
+          email_outro: 'Azért kaptad ezt az értesítést, mert követed őt: %{author_name}. Az értesítéseket az előző linkre kattintva kapcsolhatod ki.'
+          email_subject: 'Új kezdeményezés tőle: %{author_name}'
+          notification_title: <a href="%{author_path}">%{author_name}</a> létrehozta a(z) <a href="%{resource_path}">%{resource_title}</a> kezdeményezést.
+        revoke_membership_request:
+          email_intro: "%{author_name} elutasította a jelentkezésedet a(z) %{resource_title} kezdeményezés támogatói bizottságába."
+          email_subject: "%{author_name} elutasította a jelentkezésedet a támogatói bizottságba"
+          notification_title: <a href="%{author_profile_url}">%{author_name}</a> elutasította a jelentkezésedet a(z) <a href="%{resource_url}">%{resource_title}</a> kezdeményezés támogatói bizottságába.
+        spawn_committee_request_event:
+          email_intro: "%{applicant_name} jelentkezett a(z) %{resource_title} kezdeményezésed támogatói bizottságába. A jelentkezést a kezdeményezésed szerkesztőoldalán fogadhatod el vagy utasíthatod el."
+          email_subject: "%{applicant_name} csatlakozna a kezdeményezésedhez"
+          notification_title: <a href="%{applicant_profile_url}">%{applicant_name}</a> jelentkezett a(z) <a href="%{resource_url}">%{resource_title}</a> kezdeményezésed támogatói bizottságába. Elfogadáshoz vagy elutasításhoz kattints <a href="%{resource_url}/edit">ide</a>.
+      form:
+        add_attachments: Mellékletek hozzáadása
+        add_image: Kép hozzáadása
+        attachment_legend: Dokumentum vagy kép hozzáadása
+        edit_attachments: Mellékletek szerkesztése
+        edit_image: Kép szerkesztése
+        image_legend: "(Nem kötelező) Kép hozzáadása"
+      index:
+        uninitialized: A kezdeményezéseket egy adminisztrátor még nem állította be.
+      initiative_signatures:
+        dummy_signature:
+          form:
+            fields:
+              date_of_birth:
+                label: Születési dátum
+              document_number:
+                placeholder: Okmányszám
+              document_type:
+                prompt: Okmány típusa
+              document_type_and_number:
+                help_text: Az okmányszám annak az okmánynak a száma, amelyet a névjegyzék szerinti ellenőrzéshez használtál.
+                label: Okmány típusa és száma
+              gender:
+                options:
+                  man: Férfi
+                  non_binary: Nem bináris
+                  woman: Nő
+        fill_personal_data:
+          continue: Adataid ellenőrzése
+          help: A kezdeményezés aláírásához töltsd ki az alábbi mezőket a személyes adataiddal.
+          invalid_authorization: A megadott adatok nem egyeznek a meglévő engedélyeiddel, vagy előbb érvényes engedélyt kell szerezned.
+          invalid_data: A személyazonosságod ellenőrzéséhez megadott adatok egy része érvénytelen.
+        finish:
+          title: Aláírtad a kezdeményezést
+        sms_phone_number:
+          confirmed_data: Megerősítetted az adataidat.
+          continue: Kezdeményezés aláírása
+          help_enter_your_number: Add meg a telefonszámodat. Ezután SMS-ben kapsz egy ellenőrző kódot.
+          receive_code: Kód kérése
+          resend_code_html: Nem kaptad meg a kódot? <a href="%{new_code_path}">Próbáld újra</a>
+          your_code_is_correct: A kódod helyes.
+          your_code_is_incorrect: A kód nem helyes. Ellenőrizd, vagy <a href="%{new_code_path}">próbáld újra</a>.
+          your_confirmation_code: A megerősítő kódod
+      initiative_votes:
+        create:
+          already_voted: Ezekkel az adatokkal már aláírtad a kezdeményezést.
+          invalid: A kezdeményezés aláírásához megadott adatok érvénytelenek.
+          success_html: Gratulálunk! Aláírtad a(z) <strong>%{title}</strong> kezdeményezést.
+        sms_code:
+          invalid: Az ellenőrző kód nem egyezik. Nézd meg újra az SMS-t, amit küldtünk.
+        sms_phone:
+          invalid: A telefonszám érvénytelen vagy még függőben van. Ellenőrizd az engedélyeidet.
+      initiatives:
+        committee_members:
+          confirm_approve: Biztosan jóváhagyod ezt a tagot?
+          confirm_revoke: Biztosan visszavonod ennek a tagnak a tagságát?
+          invite_to_committee_help: Oszd meg ezt a linket, hogy más résztvevőket is meghívj a támogatói bizottságba.
+          link: Link
+          no_members_yet: A támogatói bizottságnak még nincsenek tagjai.
+        count:
+          title:
+            one: "%{count} kezdeményezés"
+            other: "%{count} kezdeményezés"
+        initiatives:
+          closed_initiatives_warning: Jelenleg nincs nyitott kezdeményezés, de itt megtalálod az összes lezártat.
+        pending_initiatives:
+          description: Ezek a kezdeményezések még nem nyilvánosak. Nézd át őket, és küldd technikai ellenőrzésre, hogy nyilvánossá válhassanak.
+          title: Piszkozatok és függőben lévő kezdeményezések
+        print:
+          initiative:
+            attachments: Csatolt dokumentumok (írd le alább az egyes dokumentumok nevét)
+        result:
+          answer_title: Erre a kezdeményezésre már válaszoltak.
+        show:
+          area: Terület
+          before_send_to_technical_validation_announcement: 'Mielőtt technikai ellenőrzésre küldöd a kezdeményezésedet, még %{count} tagot kell hozzáadnod a támogatói bizottsághoz.<br/><br/>Oszd meg ezt a linket azokkal, akiket a bizottságba szeretnél: %{href}'
+          initiative_data: A kezdeményezés adatai
+          scope: Hatókör
+          send_to_technical_validation_announcement: Ha minden rendben van, kattints a „Küldés technikai ellenőrzésre” gombra, és egy adminisztrátor átnézi és közzéteszi a kezdeményezésedet.
+          signature_collection: Aláírásgyűjtés
+          state: Állapot
+          type: Típus
+        signatures_count:
+          other: " aláírás"
+      last_activity:
+        new_initiative: 'Új kezdeményezés:'
+      modal:
+        not_authorized:
+          explanation: Új kezdeményezés indításához ellenőrizned kell az adataidat.
+      pages:
+        home:
+          highlighted_initiatives:
+            active_spaces: Aktív kezdeményezések
+            see_all_spaces: Összes kezdeményezés
+      show:
+        badge_name:
+          created: Piszkozat
+          open: Nyitott
+      signatures:
+        workflows:
+          dummy_signature_handler:
+            description: Aláírás, amely személyes adatokat kér, ellenőrzi az engedélyt és SMS-kódot kér
+            name: Teszt aláíráskezelő
+          dummy_signature_with_personal_data_handler:
+            description: Aláírás, amely csak személyes adatokat kér és ellenőriz
+            name: Teszt aláíráskezelő személyes adatokkal
+          dummy_signature_with_sms_handler:
+            description: Aláírás, amely csak a telefonszámot ellenőrzi egy hozzá tartozó meglévő engedély alapján, és SMS-kódot kér
+            name: Teszt aláíráskezelő csak SMS-sel
+          ephemeral_dummy_signature_handler:
+            description: Ideiglenes aláírás, amely személyes adatokat kér, ellenőrzi az engedélyt és SMS-kódot kér
+            name: Ideiglenes teszt aláíráskezelő
+          legacy_signature_handler:
+            description: 'A régi aláírási funkción alapuló kezelő: személyes adatokat gyűjt, SMS-lépést tartalmaz, és a dummy_authorization_handler segítségével ellenőrzi az engedélyt. A paramétereket a saját beállításodhoz igazíthatod.'
+            name: Régi aláíráskezelő
+      update:
+        error: Hiba történt a kezdeményezés frissítésekor.
+        success: A kezdeményezést frissítettük.
+    open_data:
+      help:
+        initiatives:
+          answer: A kezdeményezésre adott válasz (ha van)
+          answer_url: A válasz URL-je (ha van)
+          answered_at: A válasz dátuma (ha van)
+          area: A kezdeményezés területe
+          authors: A kezdeményezés szerzői
+          comments_count: A kezdeményezéshez írt hozzászólások száma
+          created_at: A tér létrehozásának dátuma
+          description: A kezdeményezés leírása
+          first_progress_notification_at: Az első előrehaladási értesítés kiküldésének dátuma
+          follows_count: A teret követő felhasználók száma
+          offline_votes: A platformon kívül gyűjtött aláírások száma
+          online_votes: Az online (közvetlenül a platformon) gyűjtött aláírások száma
+          published_at: A tér közzétételének dátuma
+          reference: A tér egyedi azonosítója
+          scope: A kezdeményezés hatóköre
+          second_progress_notification_at: A második előrehaladási értesítés kiküldésének dátuma
+          signature_end_date: Az aláírásgyűjtés befejezésének dátuma
+          signature_start_date: Az aláírásgyűjtés kezdetének dátuma
+          signature_type: Az aláírásgyűjtés módja (online vagy személyesen)
+          signatures: A kezdeményezés aláírásainak száma
+          state: A kezdeményezés jelenlegi állapota
+          title: A kezdeményezés címe
+          type: A kezdeményezés típusa
+          updated_at: A tér utolsó frissítésének dátuma
+          url: A tér URL-je
+    resources:
+      initiative:
+        actions:
+          comment: Hozzászólás
+          vote_comment: Szavazás hozzászólásra
+      initiatives_type:
+        actions:
+          create: Kezdeményezés létrehozása
+          title: Műveletek
+    statistics:
+      initiatives_count: Kezdeményezések
+      initiatives_count_tooltip: A közzétett állampolgári kezdeményezések száma.
+  layouts:
+    decidim:
+      initiative_creation_header:
+        finish: Technikai ellenőrzés
+        promotal_committee: Támogatók keresése
+      initiative_signature_creation_header:
+        help_information_html: 'A(z) <strong>%{initiative_title}</strong> kezdeményezés (indította: %{initiative_author}) aláírásához meg kell adnod néhány adatot, hogy az aláírásod jogilag érvényes legyen. Rólad semmilyen adat nem lesz nyilvános.'
+        verify_your_identity: Személyazonosságod ellenőrzése

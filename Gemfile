@@ -11,7 +11,7 @@ gem "decidim", "0.32.1"
 # gem "decidim-demographics", "0.32.1"
 # gem "decidim-design", "0.32.1"
 # gem "decidim-elections", "0.32.1"
-# gem "decidim-initiatives", "0.32.1"
+gem "decidim-initiatives", "0.32.1"
 # gem "decidim-templates", "0.32.1"
 
 gem "bootsnap", "~> 1.3"
